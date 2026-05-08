@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  rpow2-miner:
+    build: .
+    container_name: rpow2-miner
+    restart: unless-stopped
+
+    # 环境变量配置
+    env_file:
+      - .env
+    environment:
+      # RPOW2 服务器地址（必需）
+      - RPOW_SERVER_URL=${RPOW_SERVER_URL}
+
+      # 登录凭证（二选一，优先使用 SESSION_COOKIE）
+      - RPOW_EMAIL=${RPOW_EMAIL}
+      - RPOW_SESSION_COOKIE=${RPOW_SESSION_COOKIE}
+
+      # 挖矿配置
+      - RETRY_DELAY_MS=${RETRY_DELAY_MS}
+      - MAX_RETRIES=${MAX_RETRIES}
+      - MINE_INTERVAL_MS=${MINE_INTERVAL_MS}
+      - LOG_LEVEL=${LOG_LEVEL}
+
+    # 日志配置
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    # 资源限制
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 256M

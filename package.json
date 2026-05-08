@@ -1,0 +1,23 @@
+{
+  "name": "rpow2-miner-docker",
+  "version": "1.0.0",
+  "description": "RPOW2 Auto-Miner Bot - Dockerized",
+  "type": "module",
+  "main": "miner.ts",
+  "scripts": {
+    "start": "node --experimental-strip-types miner.ts",
+    "dev": "node --experimental-strip-types miner.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "rpow2",
+    "miner",
+    "proof-of-work",
+    "hashcash",
+    "sha256"
+  ],
+  "author": "WorkBuddy",
+  "license": "MIT"
+}

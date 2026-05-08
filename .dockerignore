@@ -1,0 +1,39 @@
+# 依赖目录
+node_modules
+npm-debug.log
+yarn-error.log
+
+# 构建输出
+dist
+build
+
+# 日志文件
+*.log
+
+# Git 目录
+.git
+.gitignore
+
+# Docker 文件（不需要复制进镜像）
+Dockerfile
+.dockerignore
+docker-compose.yml
+
+# 文档
+README.md
+*.md
+
+# IDE 配置
+.vscode
+.idea
+*.swp
+*.swo
+
+# 环境变量文件（安全考虑）
+.env
+.env.local
+
+# 测试文件
+*.test.ts
+*.spec.ts
+tests
